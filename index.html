@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lydia Gitau Wangari ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.card {
+  background: rgba(0,0,0,0.3);
+  padding: 40px;
+  border-radius: 25px;
+  max-width: 650px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  animation: fadeIn 1.2s ease;
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin-bottom: 18px;
+  text-shadow: 0 0 10px #fff, 0 0 20px #ff9ac6, 0 0 30px #ff5fa2;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff, 0 0 20px #ff9ac6; }
+  to { text-shadow: 0 0 20px #fff, 0 0 40px #ff5fa2; }
+}
+
+p {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  min-height: 3em;
+}
+
+.typing {
+  border-right: 3px solid white;
+  display: inline-block;
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  0%, 50%, 100% { border-color: white; }
+  25%, 75% { border-color: transparent; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+button {
+  margin-top: 25px;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.yes { background-color: #4CAF50; color: white; }
+.no { background-color: #f44336; color: white; position: absolute; }
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp linear infinite;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+  </style>
+</head>
+<body>  <div class="container">
+    <div class="card">
+      <h1>Lydia Gitau Wangari ❤️</h1>
+      <p class="typing" id="message"></p><h2 style="margin-top:30px;">Will you be mine? 💕</h2>
+
+  <button class="yes" onclick="sayYes()">Yes ❤️</button>
+  <button class="no" id="noBtn">No 😢</button>
+</div>
+
+  </div>  <script>
+    // Message parts with a dramatic pause before her name
+    const part1 = "From the moment I started talking to you, something just felt different. You have this way of making everything feel lighter, calmer, and honestly... a lot more beautiful. I may not be perfect, but what I feel for you is real, and I’d genuinely love to build something meaningful with you. ";
+    const namePart = "Lydia... ";
+    const part2 = "you’re special to me ❤️";
+
+    const el = document.getElementById("message");
+    let i = 0;
+
+    function typeSequence(text, speed = 40, callback) {
+      let idx = 0;
+      function step() {
+        if (idx < text.length) {
+          el.innerHTML += text.charAt(idx);
+          idx++;
+          let delay = speed;
+          const recent = el.innerHTML.slice(-8).toLowerCase();
+          if (recent.includes("real") || recent.includes("special")) delay = 120;
+          setTimeout(step, delay);
+        } else if (callback) {
+          callback();
+        }
+      }
+      step();
+    }
+
+    function typeAll() {
+      typeSequence(part1, 40, () => {
+        // dramatic pause before her name
+        setTimeout(() => {
+          // type her name slower
+          typeSequence(namePart, 120, () => {
+            setTimeout(() => {
+              typeSequence(part2, 60);
+            }, 300);
+          });
+        }, 900);
+      });
+    }
+
+    window.onload = () => {
+      typeAll();
+      createHearts();
+    };
+
+    // Floating hearts generator
+    function createHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+      }, 300);
+    }
+
+    // Yes button explosion + final message from Patrick
+    function sayYes() {
+      for (let i = 0; i < 60; i++) {
+        const heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.style.position = "absolute";
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+        heart.style.fontSize = "20px";
+
+        const angle = Math.random() * 2 * Math.PI;
+        const distance = Math.random() * 220;
+
+        heart.animate([
+          { transform: "translate(0,0)", opacity: 1 },
+          { transform: `translate(${Math.cos(angle)*distance}px, ${Math.sin(angle)*distance}px)`, opacity: 0 }
+        ], {
+          duration: 1000,
+          easing: "ease-out"
+        });
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+      }
+
+      setTimeout(() => {
+        document.body.innerHTML = `
+          <div style='display:flex;justify-content:center;align-items:center;height:100vh;text-align:center;'>
+            <div>
+              <h1 style='font-size:2.4rem;margin-bottom:15px;'>You just made me the happiest person ❤️</h1>
+              <p style='font-size:1.3rem;'>I promise to treat you right, to grow with you, and to make every moment count.</p>
+              <p style='margin-top:20px;font-size:1.2rem;'>— Patrick 💌</p>
+            </div>
+          </div>
+        `;
+      }, 900);
+    }
+
+    // No button dodge
+    const noBtn = document.getElementById('noBtn');
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * window.innerHeight;
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+  </script></body>
+</html>
